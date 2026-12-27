@@ -1,0 +1,212 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CAFE00000000000000000016 /* CosmicLaunchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00000000000000000012 /* CosmicLaunchApp.swift */; };
+		CAFE00000000000000000017 /* Play.html in Resources */ = {isa = PBXBuildFile; fileRef = CAFE00000000000000000013 /* Play.html */; };
+		CAFE00000000000000000018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CAFE00000000000000000014 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CAFE00000000000000000007 /* CosmicLaunch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = CosmicLaunch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAFE00000000000000000012 /* CosmicLaunchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CosmicLaunchApp.swift; sourceTree = "<group>"; };
+		CAFE00000000000000000013 /* Play.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Play.html; sourceTree = "<group>"; };
+		CAFE00000000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CAFE00000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CAFE00000000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CAFE00000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				CAFE00000000000000000006 /* Game */,
+				CAFE00000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CAFE00000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CAFE00000000000000000007 /* CosmicLaunch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CAFE00000000000000000006 /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				CAFE00000000000000000012 /* CosmicLaunchApp.swift */,
+				CAFE00000000000000000013 /* Play.html */,
+				CAFE00000000000000000014 /* Assets.xcassets */,
+				CAFE00000000000000000015 /* Info.plist */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CAFE00000000000000000005 /* CosmicLaunch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFE00000000000000000008 /* Build configuration list for PBXNativeTarget "CosmicLaunch" */;
+			buildPhases = (
+				CAFE00000000000000000009 /* Sources */,
+				CAFE00000000000000000010 /* Frameworks */,
+				CAFE00000000000000000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CosmicLaunch;
+			productName = CosmicLaunch;
+			productReference = CAFE00000000000000000007 /* CosmicLaunch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CAFE00000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = CAFE00000000000000000002 /* Build configuration list for PBXProject "CosmicLaunch" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CAFE00000000000000000003;
+			productRefGroup = CAFE00000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CAFE00000000000000000005 /* CosmicLaunch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CAFE00000000000000000011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAFE00000000000000000017 /* Play.html in Resources */,
+				CAFE00000000000000000018 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CAFE00000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAFE00000000000000000016 /* CosmicLaunchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		CAFE00000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CAFE00000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CAFE00000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2WKGMGAQJQ;
+				INFOPLIST_FILE = Game/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dorlevi.cosmiclaunch.playtest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CAFE00000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2WKGMGAQJQ;
+				INFOPLIST_FILE = Game/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dorlevi.cosmiclaunch.playtest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CAFE00000000000000000002 /* Build configuration list for PBXProject "CosmicLaunch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE00000000000000000019 /* Debug */,
+				CAFE00000000000000000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFE00000000000000000008 /* Build configuration list for PBXNativeTarget "CosmicLaunch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE00000000000000000021 /* Debug */,
+				CAFE00000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CAFE00000000000000000001 /* Project object */;
+}

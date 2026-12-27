@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+xcuserdata/
+DerivedData/
+build/
+.new-game.*
+
+# Private admin copies
+CosmicLaunch-Admin*.html

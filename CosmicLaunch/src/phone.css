@@ -1,0 +1,191 @@
+/* ================= iPhone =================
+   Applies only when body has .phone (touch, short side under 600). Sizes are in points.
+   Rules: nothing under the Dynamic Island or the home bar, 44pt minimum targets, thumbs rest on
+   what is used every second, and a control never moves while a finger is on it. */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+#goal,#dock{display:none}
+.phone{--e:3px;font-size:clamp(17px,4.9vw,21px);-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+.phone :focus{outline:none}
+.phone button:hover:enabled{filter:none;transform:none}
+.phone button{transition:transform .06s,filter .06s}
+.phone button:active:enabled,.phone #launch.pressed{transform:translateY(3px) scale(.985);filter:brightness(1.1)}
+.phone #logo,.phone #home,.phone kbd{display:none!important}
+.phone #hud{inset:calc(max(var(--st),14px) + 4px) 14px max(calc(var(--sb) - 4px),14px)}
+
+/* ---- yard ---- */
+.phone #top{left:0;right:0;gap:8px;align-items:center}
+.phone #top button{width:46px;height:46px}
+.phone #wallet{height:46px;min-width:92px;padding:0 11px 0 9px;flex:none}
+.phone #wallet img{width:25px}.phone #money{font-size:27px}
+.phone #settings img{width:24px}
+.phone #goal{display:block;flex:1;min-width:0;height:46px;padding:7px 11px 0;text-align:center}
+.phone #settings{margin-left:auto;flex:none}
+.phone #goal[hidden]{display:none!important}
+.phone #goal span{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;line-height:1.05}
+.phone #goal .track{height:7px;margin-top:5px}.phone #goal .track b{background:var(--gold)}
+.phone #bottom{bottom:0;height:auto;display:grid;gap:11px}
+/* while charging the neighbours fade but keep their place, so the button stays under the thumb */
+.phone #bottom [hidden]:not(i){display:flex!important;opacity:0;pointer-events:none}
+.phone #dock[hidden]{display:grid!important}
+.phone #aimbox{position:static;flex-direction:row;gap:9px;transition:opacity .12s}
+.phone #windchip{font-size:15px;flex:0 0 92px;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:0}
+.phone #windval{font-size:19px}
+.phone #aim{flex:1;height:58px;padding:5px;gap:6px}
+.phone #aim button{width:74px;height:46px}.phone #aim button img{width:25px}
+.phone #aim>div{font-size:14px}.phone #degrees{font-size:30px}
+.phone #action{position:static;transform:none}
+.phone #launch{width:100%;height:78px;font-size:41px;gap:12px;border-radius:14px}
+.phone #launch img{width:42px}
+.phone #hint{position:absolute;left:0;right:0;bottom:calc(100% + 10px);margin:0;font-size:18px;height:20px}
+.phone #dock{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px;transition:opacity .12s}
+.phone #dock>button{position:relative;left:auto;bottom:auto;width:auto;height:58px;font-size:17px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:7px;background:#365984}
+.phone #dock>#shop{background:#227fe0;font-size:19px}.phone #dock>#shop.gold{background:var(--orange);font-size:17px}
+.phone #dock img{width:23px;margin:0}
+.phone #meter{height:19px;width:176px}
+.phone #meter.green{box-shadow:0 0 0 3px #5bfa7888}
+
+/* ---- flight: a dashboard for two thumbs ---- */
+.phone #flight{top:0;left:0}
+.phone #height{font-size:44px;white-space:nowrap}.phone #height.long{font-size:31px;line-height:1.3}
+.phone #dist{font-size:16px;margin-top:1px}
+.phone .flying #settings{margin-left:0}.phone .flying #wallet{margin-left:auto;height:40px;min-width:0;background:none;border:0;box-shadow:none;padding:0 4px}
+.phone .flying #money{font-size:22px;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}.phone .flying #wallet img{width:20px}
+.phone #thumbs{left:0;right:0;bottom:0}
+.phone #thumbs button{opacity:1;bottom:0}
+.phone #left,.phone #right{width:64px;height:84px;border-radius:16px;background:#213659d9}
+.phone #left{left:0}.phone #right{left:71px}.phone #left img,.phone #right img{width:27px;pointer-events:none}
+.phone #thumb{right:0;bottom:-6px!important;width:116px!important;height:116px!important;border-radius:50%;background:radial-gradient(#ff9a3a 0 48%,#f07a1c 49% 57%,#14213c 58%);box-shadow:0 5px #101a31,0 9px 16px #0006;overflow:visible}
+.phone #thumb::before{content:'';position:absolute;inset:3px;border-radius:50%;background:conic-gradient(var(--fc,#46ecf4) calc(var(--f,1)*360deg),#0c152b 0);-webkit-mask:radial-gradient(#0000 0 60%,#000 61% 69.5%,#0000 70.5%);mask:radial-gradient(#0000 0 60%,#000 61% 69.5%,#0000 70.5%)}
+.phone #thumb img{width:44px;position:relative}
+.phone #thumb.burn{background:radial-gradient(#fff2a0 0 30%,#ffc23c 31% 57%,#14213c 58%);transform:scale(1.05);--fc:#ffd23c}
+.phone #thumb.dry{filter:saturate(.2) brightness(.75)}
+.phone #dial{bottom:-4px!important;top:auto!important;left:calc(50% + 10px);width:112px;height:112px;font-size:17px;translate:calc(-50% + var(--j,0em)) 0}
+.phone #kmh{font-size:23px;top:62%}.phone #dial small{font-size:11px;top:83%}
+.phone #machno{font-size:15px;top:-17px;white-space:nowrap}
+.phone #nitro{left:0;right:0;bottom:134px;transform:none;display:flex;flex-direction:column;align-items:center}
+.phone #tank{width:100%;padding:0;background:none;border:0;box-shadow:none}.phone #tank img{display:none}
+.phone #fuelbar{width:100%;height:15px;border-radius:7px;border-width:3px}
+.phone #train{order:-1;height:13px;gap:4px;margin-bottom:6px}.phone #train i{width:30px}.phone #train i.pod{width:14px}
+.phone #nhint{order:-2;margin:0 0 9px;font-size:18px;height:auto;min-height:18px}
+.phone #nitro.burn #tank{transform:none}.phone #nitro.burn #fuelbar{border-color:#fff}
+.phone #left.held,.phone #right.held{background:#4a78b4;transform:translateY(3px)}
+.phone #skip{right:auto;left:0;bottom:160px;padding:0 16px;height:48px;font-size:19px;background:#213659e6}
+.phone #notice{top:19%;font-size:27px;line-height:1.05;text-wrap:balance;padding:0 4px}
+.phone #notice.prize{font-size:29px}.phone #notice.boom{font-size:44px}
+.phone #place{top:31%;font-size:clamp(22px,7.4vw,34px);letter-spacing:.1em}
+
+/* ---- sheets ---- */
+.phone dialog{position:fixed;inset:auto 0 0 0;margin:0;width:100vw;max-width:100vw;max-height:calc(100dvh - max(var(--st),14px) - 6px);border-width:3px 0 0;border-radius:20px 20px 0 0;padding:23px 15px max(calc(var(--sb) + 2px),14px);box-shadow:inset 0 3px #ffffff2e,0 -8px 30px #0006;scrollbar-width:none;font-size:clamp(17px,4.8vw,20px)}
+.phone dialog::-webkit-scrollbar,.phone .cards::-webkit-scrollbar,.phone aside::-webkit-scrollbar,.phone .scroll::-webkit-scrollbar{display:none}
+.phone dialog::before{content:'';position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#ffffff55}
+.phone dialog[open]{animation:sheet .26s cubic-bezier(.2,.9,.25,1)}
+.phone dialog.steady{animation:none}
+@keyframes sheet{0%{transform:translateY(60%)}100%{transform:none}}
+.phone header{margin-bottom:8px;touch-action:none}.phone header strong{font-size:27px}
+.phone header .x{width:44px;height:42px;font-size:20px}
+.phone .pair{gap:10px;margin-top:11px}.phone .pair button{height:58px;padding:0 6px;font-size:22px}
+.phone .row{font-size:19px;min-height:52px;padding:4px 0}.phone .row button{min-width:76px;height:42px;font-size:19px}
+.phone p{font-size:17px}.phone small{font-size:14px}
+.phone input[type=range]{height:44px;width:170px;background-size:100% 9px}
+.phone input[type=range]::-webkit-slider-thumb{width:25px;height:36px;border-width:3px;border-radius:7px}
+.phone .keys{font-size:16px;line-height:1.4;padding:11px 0 0}
+/* workshop */
+.phone dialog.shop{height:66dvh;padding-top:21px}
+.phone .shop header{margin-bottom:6px}
+.phone .shop .cash{font-size:22px}
+.phone .swap{gap:5px;margin-bottom:7px}.phone .swap button{height:38px;padding:0 2px;font-size:clamp(12px,3.6vw,15px);line-height:1}
+.phone .soon{font-size:13px;margin:0 0 7px}
+.phone .hatch{height:56px;padding:0 14px;flex:none}.phone .hatch b{font-size:21px}.phone .hatch span{font-size:13px;text-align:left}
+.phone .tab{height:42px;padding:0;font-size:18px}
+.phone .cards{padding:4px;-webkit-overflow-scrolling:touch}
+.phone .card{min-height:62px;padding:4px 5px;gap:10px;border-width:2px;border-radius:9px}
+.phone .ic{width:46px;height:46px}.phone .ic img{max-width:38px;max-height:38px}
+.phone .tx{grid-template-columns:1fr}.phone .tx strong{font-size:19px;overflow:hidden;text-overflow:ellipsis}.phone .stage{font-size:14px;margin-top:1px}
+.phone .pips{margin-top:5px;gap:4px}.phone .pip{width:25px;height:9px;border-radius:3px}.phone .pip:enabled::after{inset:-15px -2px}
+.phone .buy{min-width:88px;height:48px;padding:0 8px;font-size:20px}.phone .max,.phone .lock{min-width:80px;font-size:15px}.phone .max{font-size:19px}
+.phone .fill{font-size:17px;padding:0 8px}.phone .fill small{display:none}
+.phone .power{padding:7px 8px 0;gap:0 12px}.phone .power p{font-size:15px}.phone .power label{font-size:15px}.phone .power input{height:38px;width:100%}.phone .power label{gap:0}
+.phone .bench{padding-top:8px}.phone .bench p{font-size:16px;min-height:18px;margin-bottom:5px}
+.phone .bars{gap:5px 14px}.phone .bar{font-size:14px;row-gap:2px}.phone .bar .track{height:7px}
+/* an upgrade changes three or four numbers: on a phone show those first and drop the rest */
+.phone .bars:has(output.up,output.down) .bar:not(:has(output.up,output.down)){display:none}
+.phone .bars .bar:nth-child(n+7){display:none}.phone .bars .bar:has(output.up,output.down){display:grid}
+/* results */
+.phone dialog.result{width:100vw;font-size:19px}.phone dialog.result header strong{font-size:33px;line-height:1}
+.phone .peak b{font-size:58px}.phone .peak small{font-size:16px;margin-top:3px}
+.phone .tiles{gap:7px;margin:11px 0 9px}.phone .tile{padding:8px 4px;border-radius:9px}.phone .tile label{font-size:13px}.phone .tile b,.phone .result .tile b{font-size:21px}.phone .tile small{font-size:13px}
+.phone .rows{gap:0 18px}.phone .pay{font-size:16px;padding:3px 0;gap:6px}.phone .pay span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone .total{font-size:26px;padding:6px 0}
+.phone .goal small{font-size:14px;gap:8px}.phone .goal .track{height:11px}.phone .tip{font-size:17px;line-height:1.2;margin:8px 0 0}
+.phone .result .pair{bottom:calc(-1*max(calc(var(--sb) + 2px),14px));margin:6px 0 0;padding:7px 0 2px}
+.phone .result .pair button{height:64px}.phone .result .pair .gold{flex:1.5;font-size:29px}
+/* map */
+.phone dialog.map{width:100vw;height:calc(100dvh - max(var(--st),14px) - 6px)}
+.phone .mapbody{gap:9px}.phone .node{width:80px;height:58px}.phone .node>b{font-size:16px}.phone .md{width:25px}.phone .you{width:34px}.phone .dim{font-size:14px}.phone button.radio{height:42px;padding:0 12px;font-size:17px}
+.phone h2{font-size:24px}.phone h3{font-size:16px}.phone aside .row{font-size:16px;min-height:34px}.phone .medals small,.phone .tech small{font-size:13px}.phone .medals img{width:32px}
+.phone dialog.scores,.phone dialog.settings,.phone dialog.radio{width:100vw}
+.phone .feats{grid-template-columns:1fr;gap:9px}.phone .feat{font-size:18px}.phone .feat img{width:32px}
+.phone .chan button{height:44px}.phone #tune{width:62vw}
+/* title */
+.phone #menu{padding:calc(var(--st) + 20px) 26px calc(var(--sb) + 18px);justify-content:space-between}
+.phone #biglogo{width:min(86vw,380px);margin-top:7vh}
+.phone #menu>div,.phone .mlist{width:100%;max-width:360px;gap:10px}
+.phone .mlist button,.phone #menu>div>button{min-height:56px;font-size:23px;padding:6px 14px;width:100%}.phone .mlist .gold{min-height:74px;font-size:30px}
+.phone .slot{min-width:0;align-items:center;font-size:20px!important}.phone .slot span{font-size:15px;text-align:right}
+
+@media(max-aspect-ratio:1/1){
+ .phone .route{min-height:0}
+ .phone .mapbody{grid-template-rows:1.5fr 1fr}.phone .tiles{grid-template-columns:repeat(4,1fr)}.phone .tiles.three{grid-template-columns:repeat(3,1fr)}.phone .result .tile b{font-size:17px}.phone .tile small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* ---- turned sideways: same parts, moved to where the thumbs are ---- */
+@media(min-aspect-ratio:1/1){
+ .phone{font-size:17px}
+ .phone #hud{inset:max(var(--st),12px) max(calc(var(--sr) - 6px),16px) max(calc(var(--sb) - 6px),12px) max(calc(var(--sl) - 6px),16px)}
+ .phone #goal{flex:0 1 190px}
+ .phone #bottom{position:static;display:block}
+ .phone #aimbox{position:absolute;left:0;right:auto;bottom:0;width:292px}.phone #aim button{width:52px}.phone #windchip{flex-basis:80px}
+ .phone #action{position:absolute;left:auto;right:0;bottom:0;width:232px}.phone #launch{height:74px;font-size:36px}
+ .phone #dock{position:absolute;top:0;right:55px;grid-template-columns:auto auto auto;gap:8px}.phone #dock>button{height:46px;padding:0 13px;font-size:16px!important}
+ .phone #height{font-size:38px}.phone #height.long{font-size:28px}
+ .phone #dial{left:0;top:66px!important;bottom:auto!important;translate:var(--j,0em) 0;width:98px;height:98px}.phone #kmh{font-size:20px}.phone #machno{top:100%;text-align:left}
+ .phone #nitro{left:50%;right:auto;width:min(40vw,330px);bottom:0;transform:translateX(-50%)}
+ .phone #thumb{width:108px!important;height:108px!important;bottom:-2px!important}.phone #left,.phone #right{height:78px;width:70px}.phone #right{left:78px}
+ .phone #notice{top:13%}.phone #place{top:30%}.phone #skip{bottom:92px}
+ .phone dialog{inset:0 0 0 auto;width:min(60vw,560px);max-height:100dvh;height:100dvh;border-width:0 0 0 3px;border-radius:20px 0 0 20px;padding:13px max(calc(var(--sr) - 8px),15px) max(calc(var(--sb) - 6px),11px) 17px;font-size:17px}
+ .phone dialog::before{display:none}@keyframes sheet{0%{transform:translateX(50%)}100%{transform:none}}
+ .phone dialog.shop{height:100dvh;width:min(56vw,520px);padding-top:9px}.phone dialog.result{width:min(66vw,600px)}
+ .phone dialog.map{width:calc(100vw - max(var(--sl),16px));height:100dvh}.phone .mapbody{grid-template-columns:1.25fr 1fr;grid-template-rows:minmax(0,1fr)}
+ .phone .shop header strong{font-size:22px}.phone .shop header{margin-bottom:2px}.phone .shop header .x{height:36px}.phone .swap{margin-bottom:4px}.phone .swap button{height:31px;font-size:12px}.phone .soon{margin-bottom:4px}.phone .tab{height:34px;font-size:16px}
+ .phone .card{min-height:54px}.phone .bench{padding-top:4px}.phone .bench p{margin-bottom:2px}.phone .bars{gap:2px 14px}.phone .shop .pair{margin-top:6px}.phone .shop .pair button{height:42px;font-size:19px}.phone .hatch{height:42px}
+ .phone dialog.result{padding-top:9px}.phone dialog.result header strong{font-size:24px}.phone .peak b{font-size:38px}.phone .peak small{margin:0}.phone .tiles{margin:6px 0 4px}.phone .tile{padding:4px}.phone .tile b,.phone .result .tile b{font-size:17px}.phone .tile small{font-size:11.5px}.phone .pay{font-size:15px;padding:1px 0}.phone .result .rows{grid-template-columns:1fr 1fr}.phone .total{font-size:21px;padding:3px 0;margin-top:2px}.phone .tip{font-size:15px;margin:3px 0 0}.phone .goal{margin:0}.phone .result .pair{margin-top:2px;padding:5px 0 0;bottom:calc(-1*max(calc(var(--sb) - 6px),11px))}.phone .result .pair button{height:50px}
+ .phone #menu{flex-direction:row;justify-content:center;gap:5vw;padding:14px max(var(--sr),24px) max(var(--sb),14px) max(var(--sl),24px)}.phone #biglogo{width:36vw;margin:0}.phone #menu>div{max-width:300px;max-height:100%;overflow:auto;gap:7px}.phone .mlist{gap:7px}.phone .mlist button{min-height:44px;font-size:19px}.phone .mlist .gold{min-height:54px;font-size:23px}
+}
+.phone .you{translate:-165% -40%}
+.phone .settings .pair,.phone .radio-box .pair,.phone dialog.radio .pair{position:sticky;bottom:calc(-1*max(calc(var(--sb) + 2px),14px));background:var(--navy);padding:8px 0;margin-bottom:-8px}
+@media(max-aspect-ratio:1/1) and (max-height:720px){
+ .phone dialog.shop{height:75dvh}.phone .bars .bar:nth-child(n+5){display:none}.phone .shop .pair button{height:48px}.phone .bench{padding-top:5px}.phone .cards{min-height:128px}
+ .phone #hint{bottom:calc(100% + 5px);font-size:16px}.phone #launch{height:68px}
+}
+@media(min-aspect-ratio:1/1){
+ .phone dialog.scores,.phone dialog.settings,.phone dialog.radio{width:min(62vw,560px)}.phone .feats{grid-template-columns:1fr 1fr}
+ .phone .settings .row{min-height:46px}
+ /* the close button is already under the thumb here, and the list needs the height */
+ .phone .shop .pair .gold{display:none}.phone .shop .pair:not(:has(.plain)){display:none}
+ .phone .bars .bar:nth-child(n+5):not(:has(output.up,output.down)){display:none}.phone .shop header .x{width:52px;height:40px}
+}
+@media(max-width:385px) and (max-aspect-ratio:1/1){
+ .phone #left,.phone #right{width:55px}.phone #right{left:61px}
+ .phone #thumb{width:104px!important;height:104px!important}.phone #dial{width:98px;height:98px;left:176px;bottom:0!important}.phone #kmh{font-size:20px}
+}
+@media(max-height:380px) and (min-aspect-ratio:1/1){.phone #goal{display:none!important}.phone .bars .bar:nth-child(n+3):not(:has(output.up,output.down)){display:none}.phone .shop header .x{height:36px}}
+/* a scroll may begin on a button; the button still gets the tap */
+.phone .cards,.phone .cards button,.phone .scroll button,.phone aside button,.phone dialog .row button{touch-action:pan-y}
+/* fixed height: choosing another part must not move the buy buttons mid-tap */
+.phone .bench p{height:18px}.phone .bars{height:81px;align-content:start;overflow:hidden}
+@media(max-aspect-ratio:1/1) and (max-height:720px){.phone .bars{height:53px}}
+@media(min-aspect-ratio:1/1){.phone .bars{height:48px}.phone .shop .pair button{height:34px;font-size:16px}}
+/* sideways, the record build sits in the title row and leaves its line to the parts list */
+@media(min-aspect-ratio:1/1) and (min-width:800px){
+ .phone .shop header{justify-content:flex-start}.phone .shop header strong{font-size:19px;white-space:nowrap}.phone .shop header .x{margin-left:auto}
+ .phone .shop .pair:has(.plain){position:absolute;top:9px;right:calc(max(calc(var(--sr) - 8px),15px) + 60px);margin:0}.phone .shop .pair .plain{height:40px;font-size:14px;padding:0 9px}
+}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"><title>Cosmic Launch · The Backyard</title>
+<style>@font-face{font-family:Jersey;src:url(data:font/woff2;base64,FONT)}CSS_HERE</style>
+<body><main id="game"></main>
+<div id="menu" hidden><canvas id="biglogo" width="240" height="100" role="img" aria-label="Cosmic Launch"></canvas><div></div></div>
+<div id="hud" hidden>
+<canvas id="logo" width="240" height="100" role="img" aria-label="Cosmic Launch"></canvas>
+<div id="top"><span id="wallet" class="panel"><img data-img="coin" alt="Coins"><span id="money">0</span></span>
+<button id="home" aria-label="Main menu" title="Main menu"></button>
+<button id="map" aria-label="World map" title="World map (M)"></button>
+<button id="scores" aria-label="Records and trophies" title="Records and trophies"></button>
+<button id="settings" aria-label="Settings and pause" title="Settings (Esc)"></button></div>
+<div id="goal" class="panel"><span></span><div class="track"><b></b></div></div>
+<div id="meter" hidden><u></u><b></b><span></span></div>
+<div id="dial" hidden><canvas width="112" height="112"></canvas><b id="kmh">0</b><small>KM/H</small><i id="machno"></i></div>
+<div id="flight" hidden><div id="height"></div><div id="speed"></div><div id="dist"></div></div>
+<div id="notice" role="status"></div>
+<div id="place"></div>
+<div id="bottom">
+<button class="blue" id="shop"><span id="tools"></span>WORKSHOP<i hidden></i></button>
+<div id="action">
+<button id="launch"><img data-img="icon" alt=""><span>LAUNCH</span></button>
+<div id="hint"></div></div>
+<div id="aimbox"><div id="windchip" class="panel"><span id="windarrow"></span><span id="windval"></span></div>
+<div id="aim" class="panel"><button id="minus" aria-label="Lower angle"></button><div>ANGLE<div id="degrees"></div></div><button id="plus" aria-label="Raise angle"></button></div></div>
+</div>
+<div id="nitro" hidden><div id="train"></div><div id="tank" class="panel"><img data-img="lightning" alt=""><div id="fuelbar"><b></b><i></i><span></span></div><kbd>SPACE</kbd></div><div id="nhint"></div></div>
+<div id="thumbs" hidden><button id="left" aria-label="Lean left"></button><button id="right" aria-label="Lean right"></button><button id="thumb" aria-label="Hold for nitro"><img data-img="lightning" alt=""></button></div>
+<button id="skip" hidden title="Finish this flight (Enter)">SKIP &gt;&gt;</button>
+</div>
+<dialog id="box"></dialog>
+<script>ENGINE_HERE</script><script>(()=>{CODE_HERE})()</script></body></html>
